@@ -37,7 +37,6 @@ class Server():
             data = conn.recv(Network.size)
             print(data.decode())
 
-           # Close the connection
         c.close()
 
 

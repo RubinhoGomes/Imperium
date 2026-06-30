@@ -16,12 +16,12 @@ class Block():
     def calculateHash(self) -> str:
         return hashlib.sha256(str(self.previousHash).encode() + str(self.nonce).encode()).hexdigest()
 
-    def mineBlock(self, difficulty):
+    def mineBlock(self, difficulty) -> None:
         while self.hash[:difficulty] != "0" * difficulty:
             self.nonce += 1
             self.hash = self.calculateHash()
-        # Todo make this automatic
-        self.transaction.append()
+
+        self.transaction.append(Transaction.Transaction("System", "Miner", 10))
         print("Block mined: " + self.hash)
 
     def createTransaction(sender, receiver, amount):
@@ -29,6 +29,5 @@ class Block():
         return transaction
 
     def __str__(self) -> str:
-        return f"Block {self.index}\nPrevious Hash: {self.previousHash} \nHash: {self.hash} \nNonce: {self.nonce}\n---"
+        return f"---\nBlock {self.index}\nPrevious Hash: {self.previousHash} \nHash: {self.hash} \nNonce: {self.nonce}\n---"
 
-print(Block.createTransaction(22, 22, 1))

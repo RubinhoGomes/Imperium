@@ -1,8 +1,9 @@
 import socket
-from enum import Enum
+from enum import Enum, unique
 from dataclasses import dataclass
 from Util import Util
 
+@unique
 class NetState(Enum):
     PING = 0 #TODO: [] Implement this ping to check if the server is up
     PONG = 1 #TODO: [] Implement this pong to check if the client is up
@@ -22,8 +23,12 @@ class Network:
 
     __init__(self):
         data = Util.get_saved_state()
+
         if data is not None:
             self.host = data['host']
             self.port = data['port']
             self.size = data['size']
             self.socket = socket.socket()
+            Util.save_state(self.host, self.port, self.size)
+
+

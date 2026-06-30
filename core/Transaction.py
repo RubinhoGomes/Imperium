@@ -12,5 +12,5 @@ class Transaction():
         self.amount = amount
 
     def __str__(self):
-        return f"Sender: {self.sender}, Receiver: {self.receiver}, Amount: {self.amount} Rublito"
+        return f"Transaction: \nSender: {self.sender}, Receiver: {self.receiver}, Amount: {self.amount} Imperium"
 

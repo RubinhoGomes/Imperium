@@ -1,3 +1,7 @@
+import sys
+import os
+sys.path.append(os.path.abspath('./core'))
+sys.path.append(os.path.abspath('./modules'))
 from Blockchain import Blockchain
 from Commands import Commands
 
@@ -6,8 +10,6 @@ def printBlock(block):
         print(b)
 
 if __name__ == "__main__":
-    Commands.start()
-    #blockchain = Blockchain()
-    #blockchain.addBlock()
-    #blockchain.printBlock()
+    blockchain = Blockchain()
+    Commands.start(blockchain)
 

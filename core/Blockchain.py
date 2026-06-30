@@ -13,13 +13,20 @@ class Blockchain(Block):
         self.index = 0
 
     def addBlock(self):
-        block = Block(self.block[-1].hash, [], self.block[-1].nonce+1, self.block[-1].index+1)
+        lastBlock = self.block[self.getLastIndex()]
+        block = Block([], lastBlock.hash, lastBlock.nonce + 1, self.difficulty + 1, self.getLastIndex() + 1)
         block.mineBlock(self.difficulty)
         self.block.append(block)
 
     def printBlock(self):
         for b in self.block:
             print(b)
+
+    def showTransactions(self):
+        for b in self.block:
+            print(b)
+            for t in b.transaction:
+                print(t)
 
     def getLastIndex(self) -> int:
         return len(self.block) - 1

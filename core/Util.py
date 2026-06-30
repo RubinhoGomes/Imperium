@@ -1,4 +1,6 @@
 from hashlib import sha256
+import json
+import socket
 
 class Util:
     
@@ -30,7 +32,6 @@ class Util:
 
     @staticmethod
     def get_free_port():
-        import socket
         s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         s.bind(('', 0))
         port = s.getsockname()[1]
@@ -40,10 +41,21 @@ class Util:
 
     @staticmethod
     def get_saved_state():
-        import json
         try:
             with open('state.json', 'r') as f:
                 data = json.load(f)
                 return data
         except FileNotFoundError:
             return None
+
+    @staticmethod
+    def save_state(host, port, size):
+        data = {
+            'user': 'user',
+            'host': host,
+            'port': port,
+            'size': size
+        }
+
+        with open('state.json', 'w') as f:
+            json.dump(data, f)
